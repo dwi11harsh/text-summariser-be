@@ -33,7 +33,9 @@ console.log("before mongoose");
 const Summary = mongoose.model("Summary", summarySchema);
 console.log("after mongoose");
 
-app.length("/hello from text summariser by yash and prabhat");
+app.get("/", (req, res) => {
+  res.json({ message: "hello from text summariser app by yash and prabhat" });
+});
 
 app.post("/api/summarize", async (req, res) => {
   const { text } = req.body;
